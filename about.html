@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Thamizh Sweets Bakers</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6e3;
+            color: #4a3728;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            opacity: 0.95;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #8b4513;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            animation: fadeInUp 0.8s ease;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .content-card h2 {
+            color: #8b4513;
+            font-size: 26px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-card h2 .icon {
+            font-size: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .content-card p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #d2691e, #8b4513);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            animation: slideInLeft 0.6s ease backwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #d2691e;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #d2691e;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #d2691e;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background: #f9f3eb;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #d2691e;
+        }
+
+        .timeline-content h3 {
+            color: #8b4513;
+            margin-bottom: 5px;
+        }
+
+        /* Values List */
+        .values-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .value-item {
+            background: #f9f3eb;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease backwards;
+        }
+
+        .value-item:nth-child(1) { animation-delay: 0.1s; }
+        .value-item:nth-child(2) { animation-delay: 0.2s; }
+        .value-item:nth-child(3) { animation-delay: 0.3s; }
+        .value-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .value-item:hover {
+            transform: scale(1.05);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .value-item .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .value-item:nth-child(2) .emoji { animation-delay: 0.3s; }
+        .value-item:nth-child(3) .emoji { animation-delay: 0.6s; }
+        .value-item:nth-child(4) .emoji { animation-delay: 0.9s; }
+
+        .value-item h4 {
+            color: #8b4513;
+            font-size: 18px;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .team-card {
+            background: #f9f3eb;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .team-card:nth-child(1) { animation-delay: 0.1s; }
+        .team-card:nth-child(2) { animation-delay: 0.2s; }
+        .team-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: #fff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        .team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, #ff6b6b, #ffd93d); }
+        .team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, #6bcb77, #4d96ff); animation-delay: 0.5s; }
+        .team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #9b59b6, #3498db); animation-delay: 1s; }
+
+        .team-card h3 {
+            color: #8b4513;
+            margin-bottom: 5px;
+        }
+
+        .team-card .role {
+            color: #d2691e;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .team-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #4a3728;
+            color: #fff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #d2691e;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .about-hero h1 {
+                font-size: 28px;
+            }
+            .content-card {
+                padding: 25px;
+            }
+            .content-card h2 {
+                font-size: 22px;
+            }
+            .content-card p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Thamizh <span>Sweets Bakers</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Our Bakery</h1>
+            <p>Chennai's favorite artisan bakery since 2010</p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            
+            <div class="content-card">
+                <h2><span class="icon">&#127838;</span> How It All Began</h2>
+                <p>Thamizh Sweets Bakers started as a small family bakery in 2010, when our founder Maria Santos decided to share her grandmother's secret recipes with Chennai. What began as weekend baking for local markets has grown into a beloved neighborhood bakery.</p>
+                <p>Every morning at 5 AM, our team starts preparing fresh bread, pastries, and cakes using the finest ingredients. We believe in baking with love and using traditional methods passed down through generations.</p>
+            </div>
+
+            <div class="content-card">
+                <h2><span class="icon">&#128205;</span> Where We Are Located</h2>
+                <p>You can find us at Shop 12, Ashok Pillar Road, just next to the Ashok Pillar Metro Station in Chennai. Our bakery is easily accessible by metro, bus, or car.</p>
+                <p>We're open Monday to Saturday from 7 AM to 9 PM, and Sundays from 8 AM to 6 PM. Come visit us and experience the aroma of freshly baked goods!</p>
+            </div>
+
+            <div class="content-card">
+                <h2><span class="icon">&#128200;</span> Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010</div>
+                        <div class="timeline-content">
+                            <h3>The Beginning</h3>
+                            <p>Started with three recipes at the local farmers market</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2013</div>
+                        <div class="timeline-content">
+                            <h3>First Shop</h3>
+                            <p>Opened our first small store with our famous sourdough bread</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>Award Winning</h3>
+                            <p>Named Chennai's Best Artisan Bakery by local food critics</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h3>Ashok Pillar Location</h3>
+                            <p>Moved to our current location with full kitchen and seating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Makes Us Special -->
+    <section class="section" style="background: #f5e6d3;">
+        <div class="container">
+            <h2 class="section-title">What Makes Us Special</h2>
+            
+            <div class="values-list">
+                <div class="value-item">
+                    <span class="emoji">&#127793;</span>
+                    <h4>Fresh Daily</h4>
+                    <p>Everything baked fresh every morning</p>
+                </div>
+                <div class="value-item">
+                    <span class="emoji">&#128154;</span>
+                    <h4>Made with Love</h4>
+                    <p>Handcrafted by passionate bakers</p>
+                </div>
+                <div class="value-item">
+                    <span class="emoji">&#127758;</span>
+                    <h4>Local Ingredients</h4>
+                    <p>Supporting local farmers and suppliers</p>
+                </div>
+                <div class="value-item">
+                    <span class="emoji">&#128147;</span>
+                    <h4>Family Recipes</h4>
+                    <p>Traditional recipes from our family</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Team -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Team</h2>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">&#128100;</div>
+                    <h3>Maria Santos</h3>
+                    <p class="role">Founder & Head Baker</p>
+                    <p>Trained in traditional baking, Maria brings 20+ years of experience and grandmother's secret recipes to every item.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">&#128101;</div>
+                    <h3>James Chen</h3>
+                    <p class="role">Pastry Chef</p>
+                    <p>James specializes in French pastries and creates beautiful custom cakes for all occasions.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">&#128102;</div>
+                    <h3>Sophie Miller</h3>
+                    <p class="role">Bread Baker</p>
+                    <p>Sophie's sourdough has won the hearts of our customers. She's our yeast expert!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" style="background: #f5e6d3;">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            
+            <div class="content-card">
+                <h2><span class="icon">&#9989;</span> Our Promise to You</h2>
+                <p>We promise to always use the freshest ingredients, bake everything by hand, and treat every customer like family.</p>
+                <p>Whether you need a birthday cake, wedding cake, or just a fresh loaf of bread for dinner, we're here to serve you with a smile.</p>
+                <p>Visit our <a href="orders.html" style="color: #d2691e; font-weight: bold;">Orders page</a> to place your order or <a href="contact.html" style="color: #d2691e; font-weight: bold;">Contact Us</a> for custom cake inquiries!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Thamizh Sweets Bakers</h4>
+                    <p>Shop 12, Ashok Pillar Road<br>Near Ashok Pillar Metro Station<br>Chennai - 600083</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Mon-Sat: 7AM - 9PM<br>Sunday: 8AM - 6PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Phone: +91 98765 43210<br>Email: hello@thamizhsweets.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Thamizh Sweets Bakers Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

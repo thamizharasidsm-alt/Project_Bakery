@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamizh Sweets Bakers - Artisan Bakery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6e3;
+            color: #4a3728;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200') center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #d2691e;
+            color: #fff;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            background: #8b4513;
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        /* Image Carousel */
+        .carousel-section {
+            padding: 40px 0;
+            background: linear-gradient(135deg, #f5e6d3, #fff);
+        }
+
+        .carousel-title {
+            text-align: center;
+            font-size: 32px;
+            color: #8b4513;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .carousel-slide .slide-text {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(139, 69, 19, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: #fff;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .carousel-slide .slide-text h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 0;
+        }
+
+        .carousel-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #d2691e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .carousel-dot.active {
+            background: #8b4513;
+            transform: scale(1.3);
+        }
+
+        .carousel-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            color: #8b4513;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-nav:hover {
+            background: #8b4513;
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #8b4513;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Featured Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            color: #8b4513;
+            margin-bottom: 10px;
+        }
+
+        .product-info .price {
+            color: #d2691e;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f5e6d3;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.6s ease backwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            animation-delay: 0.5s;
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            animation-delay: 1s;
+        }
+
+        /* Testimonials with Animated Avatars */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.8s ease backwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .testimonial-card:nth-child(2) {
+            animation-name: slideInRight;
+        }
+
+        .testimonial-card:nth-child(3) {
+            animation-name: fadeInUp;
+            animation-delay: 0.3s;
+        }
+
+        .animated-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #d2691e;
+        }
+
+        .avatar-circle {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        .avatar-1 .avatar-circle {
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+        }
+
+        .avatar-2 .avatar-circle {
+            background: linear-gradient(135deg, #6bcb77, #4d96ff);
+            animation-delay: 0.5s;
+        }
+
+        .avatar-3 .avatar-circle {
+            background: linear-gradient(135deg, #9b59b6, #3498db);
+            animation-delay: 1s;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .testimonial-card .customer {
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        /* WhatsApp Chat Widget */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+            border: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        .whatsapp-chat {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 320px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            overflow: hidden;
+            animation: slideInCart 0.3s ease;
+        }
+
+        .whatsapp-chat.active {
+            display: block;
+        }
+
+        .chat-header {
+            background: #25D366;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-header-text h4 {
+            font-size: 16px;
+        }
+
+        .chat-header-text p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .chat-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            padding: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .chat-message.bot {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .chat-message.user {
+            background: #25D366;
+            color: #fff;
+            margin-left: 20%;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #25D366;
+        }
+
+        .chat-send-btn {
+            width: 40px;
+            height: 40px;
+            background: #25D366;
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply {
+            padding: 8px 15px;
+            background: #e8f5e9;
+            color: #25D366;
+            border: none;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-reply:hover {
+            background: #25D366;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #4a3728;
+            color: #fff;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            animation: fadeIn 1s ease;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #d2691e;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Location Badge */
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .carousel-slide img {
+                height: 250px;
+            }
+            .whatsapp-chat {
+                width: 280px;
+                right: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Thamizh <span>Sweets Bakers</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Freshly Baked Happiness</h1>
+            <p>Artisan breads, pastries, and cakes made with love every day</p>
+            <div class="location-badge">
+                <span>&#128205;</span> Chennai - Ashok Pillar
+            </div>
+            <br>
+            <a href="orders.html" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Image Carousel -->
+    <section class="carousel-section">
+        <div class="container">
+            <h2 class="carousel-title">Our Bakery Gallery</h2>
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000" alt="Fresh Breads">
+                        <div class="slide-text">
+                            <h3>Fresh Baked Breads</h3>
+                            <p>Every morning at 5 AM</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000" alt="Custom Cakes">
+                        <div class="slide-text">
+                            <h3>Custom Celebration Cakes</h3>
+                            <p>Made to order</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=1000" alt="Pastries">
+                        <div class="slide-text">
+                            <h3>French Pastries</h3>
+                            <p>Butter flaky croissants</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=1000" alt="Cupcakes">
+                        <div class="slide-text">
+                            <h3>Gourmet Cupcakes</h3>
+                            <p>Various flavors daily</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-nav prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="carousel-nav next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+            <div class="carousel-dots">
+                <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+                <button class="carousel-dot" onclick="goToSlide(1)"></button>
+                <button class="carousel-dot" onclick="goToSlide(2)"></button>
+                <button class="carousel-dot" onclick="goToSlide(3)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Best Sellers</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Chocolate Cake">
+                    <div class="product-info">
+                        <h3>Chocolate Layer Cake</h3>
+                        <p class="price">&#8377;899</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="Artisan Bread">
+                    <div class="product-info">
+                        <h3>Sourdough Loaf</h3>
+                        <p class="price">&#8377;249</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="Cupcakes">
+                    <div class="product-info">
+                        <h3>Vanilla Cupcakes</h3>
+                        <p class="price">&#8377;349</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400" alt="Croissants">
+                    <div class="product-info">
+                        <h3>Butter Croissants</h3>
+                        <p class="price">&#8377;149</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#127838;</div>
+                    <h3>Custom Cakes</h3>
+                    <p>Birthday, wedding, and special occasion cakes designed just for you</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#127881;</div>
+                    <h3>Event Catering</h3>
+                    <p>Fresh pastries and breads for your corporate events and parties</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128718;</div>
+                    <h3>Subscription Boxes</h3>
+                    <p>Weekly fresh baked goods delivered to your doorstep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials with Animated Avatars -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="animated-avatar avatar-1">
+                        <div class="avatar-circle">&#128100;</div>
+                    </div>
+                    <p>"The best sourdough bread I've ever had! My whole family loves it."</p>
+                    <span class="customer">- Priya Sharma</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="animated-avatar avatar-2">
+                        <div class="avatar-circle">&#128101;</div>
+                    </div>
+                    <p>"Ordered a birthday cake for my daughter. It was beautiful and delicious!"</p>
+                    <span class="customer">- Rahul Kumar</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="animated-avatar avatar-3">
+                        <div class="avatar-circle">&#128102;</div>
+                    </div>
+                    <p>"Fresh pastries every morning. Best bakery in Chennai!"</p>
+                    <span class="customer">- Anitha Raj</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Thamizh Sweets Bakers</h4>
+                    <p>Shop 12, Ashok Pillar Road<br>Near Ashok Pillar Metro Station<br>Chennai - 600083</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Mon-Sat: 7AM - 9PM<br>Sunday: 8AM - 6PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Phone: +91 98765 43210<br>Email: hello@thamizhsweets.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Thamizh Sweets Bakers Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Widget -->
+    <div class="whatsapp-widget">
+        <div class="whatsapp-chat" id="whatsappChat">
+            <div class="chat-header">
+                <div class="chat-header-icon">&#127839;</div>
+                <div class="chat-header-text">
+                    <h4>Thamizh Sweets Bakers</h4>
+                    <p>Online - We reply in minutes</p>
+                </div>
+                <button class="chat-close" onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-message bot">
+                    Namaste! Welcome to Thamizh Sweets Bakers Bakery! &#127839;<br><br>
+                    How can I help you today?
+                    <div class="quick-replies">
+                        <button class="quick-reply" onclick="sendQuickReply('I want to place an order')">Place Order</button>
+                        <button class="quick-reply" onclick="sendQuickReply('What are your timings?')">Timings</button>
+                        <button class="quick-reply" onclick="sendQuickReply('Custom cake inquiry')">Custom Cake</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
+                <button class="chat-send-btn" onclick="sendMessage()">&#10148;</button>
+            </div>
+        </div>
+        <button class="whatsapp-btn" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = 4;
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        setInterval(() => {
+            moveSlide(1);
+        }, 4000);
+
+        function toggleChat() {
+            const chat = document.getElementById('whatsappChat');
+            chat.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                setTimeout(() => {
+                    botReply(message);
+                }, 1000);
+            }
+        }
+
+        function sendQuickReply(message) {
+            addMessage(message, 'user');
+            setTimeout(() => {
+                botReply(message);
+            }, 1000);
+        }
+
+        function addMessage(text, type) {
+            const chatBody = document.getElementById('chatBody');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${type}`;
+            msgDiv.textContent = text;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function botReply(userMessage) {
+            const chatBody = document.getElementById('chatBody');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-message bot';
+            
+            let reply = "Thank you for your message! Our team will get back to you shortly. ";
+            
+            if (userMessage.toLowerCase().includes('order')) {
+                reply = "Great! You can browse our menu on the Orders page or I can help you with your order. What would you like to order?";
+            } else if (userMessage.toLowerCase().includes('timing')) {
+                reply = "We're open Mon-Sat: 7AM - 9PM and Sunday: 8AM - 6PM. Located near Ashok Pillar Metro Station!";
+            } else if (userMessage.toLowerCase().includes('custom')) {
+                reply = "We'd love to create a custom cake for you! Please share more details about your occasion and we'll get back to you with options.";
+            }
+            
+            msgDiv.innerHTML = reply;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
